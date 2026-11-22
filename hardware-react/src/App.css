@@ -2624,3 +2624,60 @@ button { cursor: pointer; }
     transition: none;
   }
 }
+
+
+/* Auth form finishing touches: centered footer and accessible password visibility. */
+.login-footer {
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  gap: 0;
+}
+.login-footer-line {
+  display: none;
+}
+.login-footer p {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+  letter-spacing: .11em;
+}
+.signup-password-toggle {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6e8290;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease;
+}
+.signup-password-toggle:hover:not(:disabled) {
+  background: #edf2f5;
+  color: #06243a;
+}
+.signup-password-toggle:focus-visible {
+  outline: 2px solid #c99b00;
+  outline-offset: 2px;
+}
+.signup-password-toggle:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+:root[data-theme="dark"] .signup-password-toggle {
+  color: #a9b9c7;
+}
+:root[data-theme="dark"] .signup-password-toggle:hover:not(:disabled) {
+  background: #304456;
+  color: #f1f6fb;
+}
+@media (max-width: 420px) {
+  .login-footer p {
+    font-size: 7px;
+    letter-spacing: .08em;
+  }
+}

@@ -38,6 +38,7 @@ function Login({ onLogin, onSignUp, onBack }) {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
@@ -191,7 +192,7 @@ function Login({ onLogin, onSignUp, onBack }) {
 
                 <input
                   id="login-password"
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
                   autoComplete="current-password"
                   value={password}
@@ -199,6 +200,20 @@ function Login({ onLogin, onSignUp, onBack }) {
                   disabled={loading || googleLoading}
                   required
                 />
+
+                <button
+                  type="button"
+                  className="signup-password-toggle"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((value) => !value)}
+                  disabled={loading || googleLoading}
+                >
+                  <i
+                    className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}
+                    aria-hidden="true"
+                  />
+                </button>
               </div>
             </div>
 
